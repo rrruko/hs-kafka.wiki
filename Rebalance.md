@@ -1,3 +1,3 @@
 A rebalance is triggered when a new member tries to join the group or an existing member leaves. Heartbeat requests (and requests of other types specific to consumer groups) sent to the broker during a rebalance will return a REBALANCE_IN_PROGRESS error code. Fetch requests do not indicate whether a rebalance is in progress and are not sufficient to signal availability to the broker: a consumer that does not send heartbeats will be dropped from the group.
 
-To receive its updated set of assigned partitions, a consumer must rejoin the group and send a sync request.
+All members that have not been dropped must rejoin the group and send a sync request for the rebalance to complete. This prevents partition assignments from changing while consumers are in the middle of fetching and processing messages.
